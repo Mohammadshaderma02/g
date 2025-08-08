@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Guest Checkout</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @{
+        var _isEng = false;
+        if (System.Globalization.CultureInfo.CurrentUICulture.Name != "en")
+        {
+            <link rel="stylesheet" href="~/css/site-ar.css" asp-append-version="true" />
+        }
+    }
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a asp-action="Index"><img src="~/images/zain-b-logo.png" /></a>
+            <a asp-action="ChangeLanguage" class="lang">@GuestCheckout.Resources.Resource.Lang</a>
+        </header>
+        <div class="main-container">
+            <div class="main-content">
+                @RenderBody()
+            </div>
+        </div>
+        <footer>
+            <div>
+                &copy; @DateTime.Now.Year - @GuestCheckout.Resources.Resource.CopyRights
+            </div>
+        </footer>
+    </div>
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿@model GuestCheckout.Models.PaymentTokenModel
+@{
+    ViewData["Title"] = GuestCheckout.Resources.Resource.CompletePayment;
+}
+
+
+<div class="thankyou-container">
+    <p>@GuestCheckout.Resources.Resource.PaymentUnsuccessful</p>
+    <a href="@Url.Action("Packages")" class="btn btn-pink">@GuestCheckout.Resources.Resource.BuyAnother</a>
+</div>
+
+

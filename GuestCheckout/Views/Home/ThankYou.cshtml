@@ -1,0 +1,25 @@
+﻿@model GuestCheckout.Models.PaymentTokenModel
+@{
+    ViewData["Title"] = GuestCheckout.Resources.Resource.CompletePayment;
+}
+
+
+<div class="thankyou-container">
+
+    <img src="~/images/art.png" />
+
+    <h1>Thank you</h1>
+    <h3>Bundle has been purchased successfully</h3>
+    <a href="@Url.Action("Packages")" class="btn btn-pink">Buy Another Bundle</a>
+
+</div>
+
+
+@section Scripts {
+
+    <script type="text/javascript">
+
+
+
+    </script>
+}

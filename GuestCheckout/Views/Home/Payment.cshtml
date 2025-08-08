@@ -1,0 +1,79 @@
+﻿@model GuestCheckout.Models.PaymentTokenModel
+@{
+    ViewData["Title"] = GuestCheckout.Resources.Resource.Payment;
+}
+
+@if (Model != null)
+{
+    var _isEng = false;
+    if (System.Globalization.CultureInfo.CurrentUICulture.Name == "en")
+        _isEng = true;
+
+    <div class="payment-container">
+        <div class="payment-container-selected">
+            <h2>@GuestCheckout.Resources.Resource.SelectedBundle</h2>
+            <div class="selected-details">
+                <div>
+
+                    <h3>@(_isEng ? Model.Name : Model.NameAr)</h3>
+                    <h4>@GuestCheckout.Resources.Resource.ValidFor @(_isEng ? Model.Validity : Model.ValidityAr)</h4>
+                    <h5>@GuestCheckout.Resources.Resource.Price @Model.Amount <span>@GuestCheckout.Resources.Resource.JOD</span></h5>
+                </div>
+                <div>
+                    <hr />
+                </div>
+                <div>
+                    <h5>@GuestCheckout.Resources.Resource.TotalPrice</h5>
+                    <h2>@Model.AmountWithTax <span>@GuestCheckout.Resources.Resource.JOD</span></h2>
+                </div>
+            </div>
+        </div>
+        <div class="payment-container-pay">
+            <h2>@GuestCheckout.Resources.Resource.Payment</h2>
+            <div class="payment-container-form">
+                <form action='@Url.Action("CompletePayment")/' id="@Model.Token" class="paymentWidgets" data-brands="VISA MASTER"></form>
+                @* <form action='@($"https://oppwa.com/v1/checkouts/{Model.Token}/payment")' id="@Model.Token" class="paymentWidgets" data-brands="VISA MASTER APPLEPAY"></form> *@
+            </div>
+        </div>
+    </div>
+
+
+    @section Scripts {
+
+    <script type="text/javascript">
+
+        var wpwlOptions = {
+            style: "plain",
+            // paymentTarget: "_top",
+            showCVVHint: false,
+            brandDetection: true,
+            browser: {
+                threeDChallengeWindow: 5
+            },
+            registrations: {
+                requireCvv: true,
+                hideInitialPaymentForms: true
+            },
+            onReady: function () {
+                $(".wpwl-group-cardNumber").after($(".wpwl-group-brand").detach());
+                $(".wpwl-group-cvv").after($(".wpwl-group-cardHolder").detach());
+                var visa = $(".wpwl-brand:first").clone().removeAttr("class").attr("class", "wpwl-brand-card wpwl-brand-custom wpwl-brand-VISA")
+                var master = $(visa).clone().removeClass("wpwl-brand-VISA").addClass("wpwl-brand-MASTER");
+                $(".wpwl-brand:first").after($(master)).after($(visa));
+                var imageUrl = "https://eu-test.oppwa.com/v1/static/" + wpwl.cacheVersion + "/img/brand.png";
+                $(".wpwl-brand-custom").css("background-image", "url(" + imageUrl + ")");
+                $(".wpwl-wrapper-submit").prepend($("<a>").attr("href", '@Url.Action("Packages")').addClass("btn btn-cancel").html('@GuestCheckout.Resources.Resource.Cancel'));
+            },
+            onChangeBrand: function (e) {
+                $(".wpwl-brand-custom").css("opacity", "0.3");
+                $(".wpwl-brand-" + e).css("opacity", "1");
+            },
+            locale: "@System.Globalization.CultureInfo.CurrentUICulture.Name"
+        }
+
+
+
+    </script>
+    <script type="text/javascript" src='@($"https://oppwa.com/v1/paymentWidgets.js?checkoutId={Model.Token}")'></script>
+    }
+}

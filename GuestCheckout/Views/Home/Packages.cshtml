@@ -1,0 +1,36 @@
+﻿@model MobileApps.BTLPromotions[]
+@{
+    ViewData["Title"] = @GuestCheckout.Resources.Resource.Packages;
+}
+
+<div class="title">
+    <h4>
+        @GuestCheckout.Resources.Resource.Title01
+    </h4>
+    <h2>
+        @GuestCheckout.Resources.Resource.Title02
+    </h2>
+</div>
+
+
+<form asp-controller="Home" asp-action="Packages" method="post">
+    <div class="packages-container">
+        @if (Model != null && Model.Length > 0)
+        {
+            var _isEng = false;
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "en")
+                _isEng = true;
+            foreach (var item in Model)
+            {
+                var _val = $"{item.BTL_ID}#{item.BTL_NAME}#{item.Ar_BTL_NAME}#{item.ValididtyEn}#{item.ValididtyAr}#{item.Price}";
+
+                <div class="package-card @(_isEng? "":"rtl")">
+                    <h2>@(_isEng ? item.BTL_NAME : item.Ar_BTL_NAME)</h2>
+                    <h4>@GuestCheckout.Resources.Resource.Price <span>@item.Price @GuestCheckout.Resources.Resource.JOD</span></h4>
+                    <h5>@GuestCheckout.Resources.Resource.ValidFor <span>@(_isEng ? item.ValididtyEn : item.ValididtyAr)</span></h5>
+                    <button type="submit" name="code" value="@_val" class="btn btn-pink">@GuestCheckout.Resources.Resource.BuyNow</button>
+                </div>
+            }
+        }
+    </div>
+</form>

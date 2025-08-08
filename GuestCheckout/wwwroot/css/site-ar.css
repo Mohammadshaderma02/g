@@ -1,0 +1,28 @@
+.main-container {
+    direction: rtl
+}
+
+.wpwl-wrapper > .wpwl-icon {
+    position: absolute;
+    right: unset;
+    left: 0;
+    top: 50%;
+    transform: translate(25%, -50%);
+}
+
+.wpwl-label {
+    padding-right: 0;
+}
+
+div.wpwl-group-cardNumber {
+    float: right;
+}
+
+div.wpwl-group-brand {
+    float: right;
+}
+
+.wpwl-label, .wpwl-control {
+    direction: rtl;
+}
+
